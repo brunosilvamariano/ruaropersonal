@@ -1,3 +1,5 @@
+import Image from 'next/image';
+import creationCredit from '@/assets/images/shared/credits/clarideias-credit.png';
 import { personal } from '@/config/personal';
 import './footer.css';
 export function Footer() {
@@ -31,6 +33,14 @@ export function Footer() {
             <span className="tw:sr-only">Instagram de Ruaro</span>
           </a>
           <a href="/#inicio">Voltar ao topo ↑</a>
+        </div>
+        <div className="footer-credit tw:flex tw:justify-center">
+          <Image
+            src={creationCredit}
+            alt="Uma ideia da Clarideias Digitais"
+            className="footer-credit-image"
+            unoptimized
+          />
         </div>
         <div className="footer-lettering" aria-hidden="true">
           RUARO

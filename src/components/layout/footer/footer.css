@@ -22,6 +22,15 @@
 .footer a:hover {
   color: var(--brand);
 }
+.footer-credit {
+  margin-top: 28px;
+}
+.footer-credit-image {
+  display: block;
+  width: min(100%, 300px);
+  height: auto;
+  border-radius: 4px;
+}
 .footer-lettering {
   font-family: var(--font-heading), Arial, sans-serif;
   font-weight: 800;
@@ -52,6 +61,12 @@
   .footer-instagram {
     margin-left: 0;
     margin-right: auto;
+  }
+  .footer-credit {
+    margin-top: 24px;
+  }
+  .footer-credit-image {
+    width: min(100%, 280px);
   }
   .footer-lettering {
     margin-top: 40px;

@@ -33,3 +33,11 @@ Verificações locais concluídas: npm run check, 16 testes unitários, auditori
 Antes do envio, o build local foi comparado à versão online anterior em 1440×900 e 390×844. As medidas das sete seções, tipografia do hero e dimensões/cor do WhatsApp foram idênticas, com precisão de 0,01 px para posições e alturas. Não houve transbordamento horizontal nem imagens quebradas. FAQ manteve abertura exclusiva, galeria avançou por botão e o menu mobile fechou ao selecionar Contato. Treino no desktop e Contato no celular alinharam ao topo com desvio inferior a 0,4 px. Nenhum erro ou aviso de console foi registrado nessa conferência.
 
 A liberação de rastreamento não comprova inclusão no índice do Google. Não houve verificação de propriedade, envio no Search Console ou promessa de prazo/posicionamento. Referências: [robots e noindex](https://developers.google.com/search/docs/crawling-indexing/robots-meta-tag), [URLs canônicas](https://developers.google.com/search/docs/crawling-indexing/consolidate-duplicate-urls) e [sitemaps](https://developers.google.com/search/docs/crawling-indexing/sitemaps/build-sitemap).
+
+## Assinatura de criação no rodapé
+
+A imagem fornecida “Uma ideia da Clarideias Digitais” foi copiada sem edição e importada como módulo local no rodapé. Assinatura centralizada antes do lettering RUARO, preservando as cores e o fundo branco originais. Não foi acrescentado link de destino sem confirmação do usuário. A lista de recursos autorizados tem agora 11 imagens.
+
+Verificações executadas: npm run check, 16 testes unitários, npm run build e auditoria HTTP em localhost:3000. A auditoria confere a assinatura única, imagem PNG com resposta 200 e crédito restrito ao rodapé; dados estruturados, canonical, sitemap e os 10 links de WhatsApp/quatro de Instagram permaneceram corretos. No desenvolvimento a indexação continua bloqueada.
+
+Conferência no navegador em 1440×900 e 390×844: imagem carregada, proporção preservada e sem transbordamento horizontal. Logo com 300 px no desktop e 280 px no celular; em 390 px não sobrepõe o WhatsApp flutuante. Em 320×740, a logo se ajustou a 264,8 px sem transbordamento; menu mobile fechou ao escolher Contato, que alinhou ao topo com desvio de 0,4 px. Nenhum erro ou aviso no console nessa conferência. O viewport foi restaurado.

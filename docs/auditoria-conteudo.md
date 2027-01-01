@@ -15,6 +15,8 @@ Foram eliminados o domínio comercial do ambiente local, IDs e variáveis de med
 
 ## Acervo e informações não confirmadas
 
+Atualização autorizada pelo usuário: a assinatura “Uma ideia da Clarideias Digitais”, fornecida em PNG, foi reincluída exclusivamente como crédito de criação no rodapé. A auditoria permite essa marca somente no componente de rodapé e na documentação correspondente, conferindo por HTTP que ela não aparece no conteúdo profissional nem nos metadados. A lista atual de imagens permitidas passa a ter 11 arquivos; a imagem original foi copiada sem edição. Não foram restaurados contatos, conteúdo comercial ou histórico antigo de outro negócio.
+
 Duas fotos pessoais, quatro cenas de academia ilustrativas já autorizadas e quatro recursos de identidade: capa social, favicon SVG, favicon PNG e ícone Apple. A galeria e os textos alternativos identificam as cenas como ilustrativas. Elas não documentam alunos, atendimentos, resultados ou instalações do Ruaro.
 
 Os textos de apresentação e temas de treino são rascunhos autorizados. Nome completo, CREF, cidade, endereço, especializações, modalidades finais e valores não foram fornecidos. Esses dados não foram inventados. Não há avaliações, depoimentos, número de alunos, anos de experiência ou promessa de resultado no site. O JSON-LD usa somente nome público, ocupação, foto pessoal, telefone e Instagram fornecidos, sem endereço ou avaliações.

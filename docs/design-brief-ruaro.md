@@ -22,4 +22,10 @@ Textos de apresentação são rascunhos autorizados. Não publicar cidade, ender
 
 ## Auditoria de conteúdo
 
-Remover materiais, configurações, textos, avaliações, contatos e documentação de outros clientes, incluindo os módulos que não eram montados. Remover integrações de medição não utilizadas e as variáveis antigas. Manter apenas a composição ativa, os recursos autorizados do personal, as dependências técnicas e seus avisos de autoria/licença. Domínio público ainda não informado; ambiente local sem origem comercial e com indexação desativada. A arquitetura por seção permanece, sem novas dependências.
+Remover materiais, configurações, textos, avaliações, contatos e documentação de outros clientes, incluindo os módulos que não eram montados. Remover integrações de medição não utilizadas e as variáveis antigas. Manter apenas a composição ativa, os recursos autorizados do personal, as dependências técnicas e seus avisos de autoria/licença. O domínio confirmado é https://ruaropersonal.vercel.app, com indexação liberada em produção e bloqueada em desenvolvimento/previews. A arquitetura por seção permanece, sem novas dependências.
+
+## Crédito de criação no rodapé
+
+O usuário solicitou sua assinatura de criação, “Uma ideia da Clarideias Digitais”, e forneceu a imagem final. Usar esse arquivo sem alterar a arte, importado como módulo local em src/assets/images/shared/credits. Posicionar a assinatura centralizada entre a linha de copyright/links e o lettering RUARO, com fundo branco da própria imagem para preservar a leitura e as cores da marca no rodapé escuro. Diminuir proporcionalmente no celular, sem recortes ou sobreposição aos contatos. Não inventar URL para a agência.
+
+O crédito identifica a autoria do site; dados profissionais, contatos, SEO e marca principal continuam sendo do Ruaro. A auditoria deve permitir essa assinatura somente no rodapé e na documentação correspondente. Preservar a navegação por âncoras, header, hero e demais seções.

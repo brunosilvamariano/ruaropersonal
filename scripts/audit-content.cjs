@@ -4,7 +4,16 @@ const path = require('node:path');
 
 const root = path.resolve(__dirname, '..');
 const retiredContent =
-  /fritz|higieniza|impermeabiliza|estofad|clarideias|joinville|99905[\s-]?1278/i;
+  /fritz|higieniza|impermeabiliza|estofad|joinville|99905[\s-]?1278/i;
+const agencyCredit = /clarideias/i;
+const creditDocumentation = new Set([
+  'docs/auditoria-conteudo.md',
+  'docs/design-brief-ruaro.md',
+  'docs/estrutura-ruaro.txt',
+  'docs/guias/arquitetura.md',
+  'docs/validacao-ruaro.md',
+  'src/components/layout/footer/footer.tsx',
+]);
 const walk = (directory) =>
   fs.existsSync(directory)
     ? fs.readdirSync(directory, { withFileTypes: true }).flatMap((entry) => {
@@ -29,9 +38,15 @@ const textFiles = [
 
 for (const file of textFiles) {
   if (!fs.existsSync(file)) continue;
+  const content = fs.readFileSync(file, 'utf8');
+  const relativePath = path.relative(root, file).split(path.sep).join('/');
   assert.ok(
-    !retiredContent.test(fs.readFileSync(file, 'utf8')),
+    !retiredContent.test(content),
     `Conteúdo de outro negócio em ${path.relative(root, file)}`,
+  );
+  assert.ok(
+    !agencyCredit.test(content) || creditDocumentation.has(relativePath),
+    `Crédito da agência fora do rodapé/documentação autorizada: ${relativePath}`,
   );
 }
 
@@ -47,6 +62,7 @@ const allowedImages = [
   'shared/ruaro/favicon.svg',
   'shared/ruaro/favicon-32.png',
   'shared/ruaro/apple-touch-icon.png',
+  'shared/credits/clarideias-credit.png',
 ];
 const actualImages = walk(imageRoot).map((file) =>
   path.relative(imageRoot, file).split(path.sep).join('/'),
@@ -91,6 +107,20 @@ async function auditHttp(address) {
   assert.equal(response.status, 200, 'Home acessível');
   const html = await response.text();
   assert.ok(!retiredContent.test(html), 'HTML sem conteúdo de outro negócio');
+  const contentHtml = html.replace(/<script\b[^>]*>[\s\S]*?<\/script>/g, '');
+  const footer = contentHtml.match(/<footer\b[^>]*>[\s\S]*?<\/footer>/)?.[0];
+  assert.ok(footer, 'Rodapé presente');
+  assert.ok(
+    !agencyCredit.test(contentHtml.replace(footer, '')),
+    'Crédito da agência restrito ao rodapé',
+  );
+  const creditImages = [...footer.matchAll(/<img\b[^>]*>/g)]
+    .map((match) => attributes(match[0]))
+    .filter((img) => img.alt === 'Uma ideia da Clarideias Digitais');
+  assert.equal(creditImages.length, 1, 'Assinatura de criação única');
+  const creditResponse = await fetch(new URL(creditImages[0].src, origin));
+  assert.equal(creditResponse.status, 200, 'Logo da agência acessível');
+  assert.match(creditResponse.headers.get('content-type') || '', /image\/png/);
   assert.match(html, /<title>Ruaro\b/);
   assert.match(html, /<html\b[^>]*lang="pt-BR"/);
   const meta = [...html.matchAll(/<meta\b[^>]*>/g)].map((match) =>
