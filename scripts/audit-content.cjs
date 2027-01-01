@@ -66,6 +66,9 @@ const { personal } = loadTs('src/config/personal.ts');
 const { contact, whatsappUrl } = loadTs('src/config/contact.ts', {
   modules: { './personal': { personal } },
 });
+const { site } = loadTs('src/config/site.ts', {
+  globals: { process: { env: { NODE_ENV: 'production' } } },
+});
 assert.equal(personal.name, 'Ruaro');
 assert.equal(personal.instagram, 'https://www.instagram.com/ruaro.78/');
 assert.equal(contact.whatsappNumber, '5547984482440');
@@ -74,6 +77,14 @@ console.log(
   `Conteúdo local aprovado: ${textFiles.length} arquivos de texto e ${actualImages.length} imagens.`,
 );
 
+const attributes = (tag) =>
+  Object.fromEntries(
+    [...tag.matchAll(/([\w:-]+)="([^"]*)"/g)].map((match) => [
+      match[1],
+      match[2].replaceAll('&amp;', '&').replaceAll('&quot;', '"'),
+    ]),
+  );
+
 async function auditHttp(address) {
   const origin = new URL(address).origin;
   const response = await fetch(origin);
@@ -81,6 +92,78 @@ async function auditHttp(address) {
   const html = await response.text();
   assert.ok(!retiredContent.test(html), 'HTML sem conteúdo de outro negócio');
   assert.match(html, /<title>Ruaro\b/);
+  assert.match(html, /<html\b[^>]*lang="pt-BR"/);
+  const meta = [...html.matchAll(/<meta\b[^>]*>/g)].map((match) =>
+    attributes(match[0]),
+  );
+  const metadata = (name) => {
+    const matches = meta.filter(
+      (item) => item.name === name || item.property === name,
+    );
+    assert.equal(matches.length, 1, `Metadado único: ${name}`);
+    return matches[0].content;
+  };
+  assert.match(metadata('description'), /Ruaro.*WhatsApp/);
+  const homeUrl = `${site.url}/`;
+  const canonicals = [...html.matchAll(/<link\b[^>]*>/g)]
+    .map((match) => attributes(match[0]))
+    .filter((link) => link.rel === 'canonical');
+  assert.equal(canonicals.length, 1, 'Canonical único');
+  assert.equal(
+    new URL(canonicals[0].href).href,
+    homeUrl,
+    'Canonical no domínio oficial',
+  );
+  assert.equal(new URL(metadata('og:url')).href, homeUrl);
+  assert.equal(metadata('og:locale'), 'pt_BR');
+  assert.equal(metadata('og:image:width'), '1200');
+  assert.equal(metadata('og:image:height'), '630');
+  assert.equal(metadata('twitter:card'), 'summary_large_image');
+  const socialImage = new URL(metadata('og:image'));
+  assert.equal(socialImage.origin, site.url);
+  const cover = await fetch(new URL(socialImage.pathname, origin));
+  assert.equal(cover.status, 200, 'Capa social acessível');
+  assert.match(cover.headers.get('content-type') || '', /image\/jpeg/);
+  const structured = [
+    ...html.matchAll(
+      /<script\b[^>]*type="application\/ld\+json"[^>]*>([\s\S]*?)<\/script>/g,
+    ),
+  ];
+  assert.equal(structured.length, 1, 'Um documento JSON-LD');
+  const jsonLd = JSON.parse(structured[0][1]);
+  assert.equal(jsonLd['@context'], 'https://schema.org');
+  assert.deepEqual(
+    jsonLd['@graph'].map((entity) => entity['@type']),
+    ['Person', 'WebSite', 'WebPage'],
+  );
+  const [person, website, webpage] = jsonLd['@graph'];
+  assert.equal(person.name, personal.name);
+  assert.equal(person.jobTitle, 'Personal trainer');
+  assert.equal(person.telephone, `+${contact.whatsappNumber}`);
+  assert.deepEqual(person.sameAs, [personal.instagram]);
+  assert.equal(new URL(person.image).origin, site.url);
+  for (const entity of jsonLd['@graph']) {
+    assert.equal(entity.url, homeUrl);
+    assert.ok(entity['@id'].startsWith(`${homeUrl}#`));
+    for (const unsupported of ['address', 'aggregateRating', 'review'])
+      assert.equal(entity[unsupported], undefined, 'Sem dados inventados');
+  }
+  assert.equal(website.publisher['@id'], person['@id']);
+  assert.equal(webpage.isPartOf['@id'], website['@id']);
+  assert.equal(webpage.mainEntity['@id'], person['@id']);
+  const indexable = !/noindex|none/i.test(metadata('robots'));
+  if (origin === site.url || process.argv.includes('--expect-indexable')) {
+    assert.equal(indexable, true, 'Produção permite indexação');
+    assert.ok(
+      !/noindex|none/i.test(response.headers.get('x-robots-tag') || ''),
+      'Cabeçalhos não bloqueiam indexação',
+    );
+  }
+  if (indexable) {
+    assert.match(metadata('robots'), /(?:^|,\s*)index(?:,|$)/);
+    assert.match(metadata('robots'), /(?:^|,\s*)follow(?:,|$)/);
+    assert.match(metadata('robots'), /max-image-preview:large/);
+  }
   const ids = [...html.matchAll(/\bid="([^"]+)"/g)].map((match) => match[1]);
   assert.equal(ids.length, new Set(ids).size, 'IDs únicos');
   assert.equal(
@@ -135,27 +218,52 @@ async function auditHttp(address) {
       'Bundle sem conteúdo de outro negócio',
     );
   }
+  const crawlFiles = {};
   for (const endpoint of ['/robots.txt', '/sitemap.xml']) {
     const result = await fetch(new URL(endpoint, origin));
     assert.equal(result.status, 200, endpoint);
+    crawlFiles[endpoint] = await result.text();
     assert.ok(
-      !retiredContent.test(await result.text()),
+      !retiredContent.test(crawlFiles[endpoint]),
       'Metadados sem conteúdo de outro negócio',
     );
+  }
+  const robots = crawlFiles['/robots.txt'];
+  const sitemapUrls = [
+    ...crawlFiles['/sitemap.xml'].matchAll(/<loc>([^<]+)<\/loc>/g),
+  ].map((match) => match[1]);
+  if (indexable) {
+    assert.match(robots, /^Allow: \/$/m);
+    assert.doesNotMatch(robots, /^Disallow: \/$/m);
+    assert.ok(robots.includes(`Sitemap: ${site.url}/sitemap.xml`));
+    assert.deepEqual(sitemapUrls, [homeUrl]);
+  } else {
+    assert.match(robots, /^Disallow: \/$/m);
+    assert.equal(sitemapUrls.length, 0);
   }
   for (const endpoint of [
     '/servicos',
     '/projetos/antigo',
     '/informacoes/antigo',
   ]) {
-    assert.equal(
-      (await fetch(new URL(endpoint, origin), { redirect: 'manual' })).status,
-      404,
-      'Rotas herdadas removidas',
+    const result = await fetch(new URL(endpoint, origin), {
+      redirect: 'manual',
+    });
+    assert.equal(result.status, 404, 'Rotas herdadas removidas');
+    const missingHtml = await result.text();
+    assert.match(missingHtml, /name="robots" content="noindex/);
+    assert.ok(
+      ![...missingHtml.matchAll(/<link\b[^>]*>/g)].some(
+        (match) => attributes(match[0]).rel === 'canonical',
+      ),
+      '404 não aponta canonical para a home',
     );
   }
   console.log(
     `HTTP aprovado: HTML, scripts, metadados, âncoras e contatos (${whatsapp} WhatsApp / ${instagram} Instagram).`,
+  );
+  console.log(
+    `SEO aprovado: canonical, capa, JSON-LD, robots, sitemap e 404; indexação ${indexable ? 'liberada' : 'bloqueada'}.`,
   );
 }
 

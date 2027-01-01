@@ -4,6 +4,7 @@ import { Arrow } from '@/components/ui/arrow';
 export const metadata: Metadata = {
   title: 'Página não encontrada',
   robots: { index: false, follow: true },
+  alternates: { canonical: null },
 };
 
 export default function NotFound() {

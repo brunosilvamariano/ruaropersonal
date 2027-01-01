@@ -13,7 +13,7 @@ npm ci
 npm run dev
 ```
 
-`.env.example` documenta as únicas variáveis comerciais: `SITE_URL` e `SITE_INDEXABLE`. A origem fica vazia e a indexação desativada até a confirmação do domínio. Não versionar `.env.local`.
+O domínio oficial é https://ruaropersonal.vercel.app, definido em `src/config/site.ts`. Builds de produção permitem indexação; desenvolvimento e previews permanecem bloqueados. `SITE_URL` e `SITE_INDEXABLE` não são mais usados. Não versionar `.env.local`.
 
 ```sh
 npm run check
@@ -22,13 +22,15 @@ npm run audit:content
 npm run build
 npm run start
 # Com o servidor de produção ativo:
-npm run audit:content -- http://localhost:3000
+npm run audit:content -- http://localhost:3000 --expect-indexable
 ```
 
 ## Conteúdo e documentação
 
 [Arquitetura](docs/guias/arquitetura.md), [árvore completa](docs/estrutura-ruaro.txt), [Design Brief](docs/design-brief-ruaro.md), [auditoria de conteúdo](docs/auditoria-conteudo.md) e [validações](docs/validacao-ruaro.md).
 
-Textos de apresentação são rascunhos aprovados pelo usuário. Nome profissional completo, CREF, cidade, modalidades finais, preços e domínio ainda precisam ser fornecidos. Não são publicados como fatos, nem substituídos por métricas, depoimentos ou credenciais inventadas.
+Textos de apresentação são rascunhos aprovados pelo usuário. Nome profissional completo, CREF, cidade, modalidades finais e preços ainda precisam ser fornecidos. Não são publicados como fatos, nem substituídos por métricas, depoimentos ou credenciais inventadas.
+
+Canonical, Open Graph, robots, sitemap e dados estruturados usam a mesma origem oficial. A liberação técnica permite o rastreamento, mas não garante prazo ou inclusão no Google. A propriedade no Search Console exige verificação da conta do responsável; nenhum token de verificação foi inventado.
 
 Avisos de autoria e licenças técnicas permanecem em [LICENSE.md](LICENSE.md) e junto aos recursos correspondentes.

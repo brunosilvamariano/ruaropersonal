@@ -9,14 +9,15 @@ Permanecem somente estes identificadores comerciais confirmados pelo usuário:
 - Nome público: Ruaro.
 - Instagram: @ruaro.78, https://www.instagram.com/ruaro.78/.
 - WhatsApp: (47) 98448-2440; URL com DDI 55 e número 5547984482440.
+- Domínio oficial confirmado posteriormente pelo usuário: https://ruaropersonal.vercel.app.
 
-Foram eliminados o domínio comercial do ambiente local, IDs e variáveis de medição herdados e redirecionamentos para rotas que pertenciam à implementação anterior. SITE_URL está vazia e SITE_INDEXABLE=false. A descrição de SEO agora prioriza o WhatsApp do personal e mantém seu Instagram.
+Foram eliminados o domínio comercial do ambiente local, IDs e variáveis de medição herdados e redirecionamentos para rotas que pertenciam à implementação anterior. Na limpeza inicial, a indexação ficou suspensa até confirmar o domínio. Após autorização do usuário, a origem oficial passou a ser fixa em src/config/site.ts e a produção passou a permitir indexação. SITE_URL e SITE_INDEXABLE não são mais consultadas. Canonical, sitemap e compartilhamento usam a mesma origem; a descrição de SEO prioriza o personal e seu WhatsApp.
 
 ## Acervo e informações não confirmadas
 
 Duas fotos pessoais, quatro cenas de academia ilustrativas já autorizadas e quatro recursos de identidade: capa social, favicon SVG, favicon PNG e ícone Apple. A galeria e os textos alternativos identificam as cenas como ilustrativas. Elas não documentam alunos, atendimentos, resultados ou instalações do Ruaro.
 
-Os textos de apresentação e temas de treino são rascunhos autorizados. Nome completo, CREF, cidade, endereço, especializações, modalidades finais, valores e domínio não foram fornecidos. Esses dados não foram inventados. Não há avaliações, depoimentos, número de alunos, anos de experiência ou promessa de resultado no site.
+Os textos de apresentação e temas de treino são rascunhos autorizados. Nome completo, CREF, cidade, endereço, especializações, modalidades finais e valores não foram fornecidos. Esses dados não foram inventados. Não há avaliações, depoimentos, número de alunos, anos de experiência ou promessa de resultado no site. O JSON-LD usa somente nome público, ocupação, foto pessoal, telefone e Instagram fornecidos, sem endereço ou avaliações.
 
 Fontes, dependências e avisos de autoria/licença são recursos técnicos necessários; não são apresentados como informações do personal. Inter Display e sua licença OFL foram mantidas, assim como o aviso técnico dos ícones. Fotografias e fontes antigas sem uso foram removidas.
 
@@ -47,4 +48,4 @@ O inventário remoto anterior à troca mostrou somente main, sem tags ou forks. 
 
 A remoção de branches e commits publicados não permite comprovar eliminação de caches internos do GitHub ou de cópias em outras máquinas. A documentação do provedor explica que versões antigas ainda podem ser acessíveis por identificadores diretos ou referências internas, mesmo após reescrever o histórico: [limites da remoção de histórico no GitHub](https://docs.github.com/en/authentication/keeping-your-account-and-data-secure/removing-sensitive-data-from-a-repository).
 
-A configuração e os dados do provedor de hospedagem externo não foram alterados. Não houve envio de mensagens, acesso às conversas do WhatsApp nem validação de credenciais profissionais.
+Não foram alteradas configurações de conta no provedor de hospedagem externo. Os metadados de indexação e domínio são definidos pela aplicação publicada. Não houve envio de mensagens, acesso às conversas do WhatsApp nem validação de credenciais profissionais.
