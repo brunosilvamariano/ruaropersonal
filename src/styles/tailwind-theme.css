@@ -1,0 +1,8 @@
+@theme inline {
+  --color-paper: var(--paper);
+  --color-white: var(--white);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-accent: var(--blue);
+  --font-sans: var(--font-body), Arial, sans-serif;
+}

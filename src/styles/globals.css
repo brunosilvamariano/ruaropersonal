@@ -1,0 +1,36 @@
+@import 'tailwindcss' prefix(tw);
+@import './tailwind-theme.css';
+@import './tokens.css';
+@layer base {
+  * {
+    box-sizing: border-box;
+  }
+  body {
+    margin: 0;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: var(--font-body), Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  img {
+    display: block;
+    max-width: 100%;
+  }
+  a,
+  button,
+  summary {
+    touch-action: manipulation;
+  }
+  [hidden] {
+    display: none;
+  }
+}
+.site-shell {
+  position: relative;
+  isolation: isolate;
+  overflow-x: clip;
+}
+.status-page {
+  min-height: 65vh;
+  padding: 180px max(24px, 8vw) 80px;
+}

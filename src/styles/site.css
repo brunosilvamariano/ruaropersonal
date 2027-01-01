@@ -1,0 +1,222 @@
+/* biome-ignore-all lint/complexity/noImportantStyles: Respect reduced motion throughout the page. */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 0;
+}
+body {
+  font-size: var(--type-body);
+  background: var(--ink);
+  color: var(--paper);
+}
+a {
+  color: inherit;
+  text-decoration: none;
+}
+button {
+  font: inherit;
+  cursor: pointer;
+}
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+h1,
+h2,
+h3,
+.display {
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-weight: var(--weight-heading);
+  line-height: var(--leading-heading);
+  letter-spacing: var(--tracking-heading);
+}
+h2 {
+  font-size: var(--type-section);
+}
+h3 {
+  font-size: var(--type-card);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+p {
+  line-height: var(--leading-body);
+}
+::selection {
+  background: var(--brand);
+  color: var(--ink);
+}
+:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: 6px;
+}
+.wrap {
+  width: min(1320px, calc(100% - 40px));
+  margin-inline: auto;
+}
+.section {
+  padding-block: clamp(80px, 11.1vw, 160px);
+}
+.kicker {
+  font-size: var(--type-label);
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.02em;
+}
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 5px 5px 5px 24px;
+  border-radius: 99px;
+  background: var(--brand);
+  color: var(--ink);
+  font-size: var(--type-action);
+  font-weight: var(--weight-action);
+  line-height: 1;
+  text-transform: uppercase;
+  min-height: 56px;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.button:hover {
+  background: var(--brand-hover);
+  transform: translateY(-2px);
+}
+.button .arrow {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--brand);
+  display: grid;
+  place-items: center;
+  font-size: 24px;
+  font-weight: 400;
+}
+.text-link {
+  display: inline-flex;
+  gap: 10px;
+  align-items: center;
+  font-size: var(--type-action);
+  font-weight: 700;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+.text-link:hover {
+  color: var(--brand);
+}
+.text-link span {
+  font-size: 22px;
+  font-weight: 400;
+}
+.section-title em,
+.editorial-title em {
+  font-style: italic;
+}
+.section-title em {
+  display: inline-block;
+  margin-right: 0.06em;
+}
+.skip {
+  position: fixed;
+  top: 12px;
+  left: 12px;
+  z-index: 100;
+  background: var(--brand);
+  color: var(--ink);
+  padding: 12px;
+  transform: translateY(-180%);
+}
+.skip:focus {
+  transform: translateY(0);
+}
+.status-page {
+  min-height: 75vh;
+  padding: 180px 8vw 80px;
+}
+.status-page h1 {
+  font-size: var(--type-editorial);
+  line-height: 1.1;
+}
+.status-page .button {
+  margin-top: 30px;
+}
+.status-actions {
+  margin-top: 25px;
+}
+@media (max-width: 700px) {
+  :root {
+    --type-label: 1rem;
+    --type-card: 1.75rem;
+  }
+  .button {
+    min-height: 52px;
+    padding-left: 20px;
+    font-size: 12px;
+  }
+  .button .arrow {
+    width: 42px;
+    height: 42px;
+  }
+}
+.floating-contact {
+  position: fixed;
+  right: calc(24px + env(safe-area-inset-right));
+  bottom: calc(24px + env(safe-area-inset-bottom));
+  z-index: 40;
+  display: grid;
+  place-items: center;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: var(--whatsapp);
+  color: var(--white);
+  box-shadow: 0 5px 24px #0005;
+  transition:
+    background 0.2s,
+    transform 0.2s;
+}
+.floating-contact:hover {
+  background: var(--whatsapp-hover);
+  transform: translateY(-3px);
+}
+.floating-contact:active {
+  transform: scale(0.96);
+}
+.floating-contact:focus-visible {
+  outline: 3px solid var(--white);
+  outline-offset: 5px;
+}
+@media (max-width: 700px) {
+  .floating-contact {
+    width: 56px;
+    height: 56px;
+    right: calc(16px + env(safe-area-inset-right));
+    bottom: calc(16px + env(safe-area-inset-bottom));
+  }
+  .floating-contact svg {
+    width: 28px;
+    height: 28px;
+  }
+}
+
+@media (max-width: 374px) {
+  .floating-contact {
+    bottom: calc(96px + env(safe-area-inset-bottom));
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}

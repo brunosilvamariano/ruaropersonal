@@ -1,0 +1,31 @@
+:root {
+  --paper: #f2f2f2;
+  --white: #fff;
+  --ink: #0a0e0d;
+  --muted: #b6b8b7;
+  --blue: #ff751f;
+  --brand: var(--blue);
+  --brand-hover: #ff944f;
+  --brand-deep: #a94109;
+  --whatsapp: #25d366;
+  --whatsapp-hover: #128c7e;
+  --surface: #232424;
+  --line: #ffffff20;
+  --font-heading: var(--font-body);
+  --type-body: 1.125rem;
+  --type-small: 1rem;
+  --type-label: 1.125rem;
+  --type-action: 0.875rem;
+  --type-hero: clamp(2.5rem, 10.4vw, 12.5rem);
+  --type-section: clamp(3rem, 8.9vw, 8rem);
+  --type-editorial: clamp(2rem, 4.5vw, 4rem);
+  --type-card: 2rem;
+  --type-subcard: 1.25rem;
+  --weight-body: 400;
+  --weight-heading: 800;
+  --weight-action: 700;
+  --leading-body: 1.45;
+  --leading-heading: 0.79;
+  --leading-editorial: 1.15;
+  --tracking-heading: -0.48px;
+}

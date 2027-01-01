@@ -1,0 +1,60 @@
+.footer {
+  min-height: var(--anchor-footer-min-height, 0px);
+  padding-top: 65px;
+  overflow: hidden;
+}
+.footer-bottom {
+  gap: 24px;
+  padding-top: 32px;
+  border-top: 1px solid var(--line);
+  font-size: 14px;
+  color: #b6b8b7;
+}
+.footer-instagram {
+  width: 40px;
+  height: 40px;
+  display: grid;
+  place-items: center;
+  border: 1px solid #ffffff30;
+  border-radius: 50%;
+  margin-left: auto;
+}
+.footer a:hover {
+  color: var(--brand);
+}
+.footer-lettering {
+  font-family: var(--font-heading), Arial, sans-serif;
+  font-weight: 800;
+  font-size: clamp(4rem, 23.7vw, 21.5rem);
+  line-height: 0.86;
+  letter-spacing: -0.07em;
+  white-space: nowrap;
+  text-align: center;
+  margin-top: 64px;
+  padding-bottom: 0.04em;
+  background: linear-gradient(180deg, #f2f2f2 8%, #f2f2f225 80%, #f2f2f205 98%);
+  background-clip: text;
+  color: transparent;
+}
+@media (max-width: 700px) {
+  .footer {
+    padding-top: 48px;
+  }
+  .footer-bottom {
+    font-size: 11px;
+    gap: 18px;
+    flex-wrap: wrap;
+    padding-top: 24px;
+  }
+  .footer-bottom > span {
+    width: 100%;
+  }
+  .footer-instagram {
+    margin-left: 0;
+    margin-right: auto;
+  }
+  .footer-lettering {
+    margin-top: 40px;
+    font-size: 23.3vw;
+  }
+}
