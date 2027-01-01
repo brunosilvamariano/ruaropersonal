@@ -39,9 +39,9 @@ O repositório atual passou de 183 para 90 arquivos versionáveis (95 removidos 
 
 ## Histórico exclusivo do Ruaro
 
-Por solicitação expressa do usuário, main passa a ter um único commit inicial, sem commits ancestrais, contendo somente os 90 arquivos atuais do projeto. O histórico anterior é substituído com verificação da revisão remota esperada. Branches locais antigas, referências de checkpoints, reflogs e objetos Git sem referência são eliminados. Não é mantida uma branch de backup com os dados retirados.
+Por solicitação expressa do usuário, o histórico foi reinicializado com um commit inicial sem ancestrais, contendo somente os 90 arquivos do projeto. O histórico anterior foi substituído com verificação da revisão remota esperada. Branches locais antigas, referências de checkpoints, reflogs e objetos Git sem referência foram eliminados. Não foi mantida uma branch de backup com os dados retirados. Novos commits de manutenção partem dessa base exclusiva do Ruaro.
 
-O inventário remoto anterior à troca mostrou somente main, sem tags ou forks. As sete execuções de CI do histórico anterior são removidas; não havia artefatos ou caches do Actions nesse inventário. Uma cópia nova do repositório deve conter apenas o novo commit inicial e os arquivos atuais. Cópias antigas em outras máquinas não devem ser mescladas de volta: é necessário cloná-las novamente.
+O inventário remoto anterior à troca mostrou somente main, sem tags ou forks. As sete execuções de CI do histórico anterior foram removidas; não havia artefatos ou caches do Actions nesse inventário. Um clone novo comprovou um único commit sem pais e 90 arquivos. O repositório mantém essa base e os commits posteriores de manutenção do personal. Cópias anteriores à reinicialização não devem ser mescladas de volta: é necessário cloná-las novamente.
 
 ## Limites
 
