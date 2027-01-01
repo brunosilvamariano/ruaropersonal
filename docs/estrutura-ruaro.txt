@@ -49,7 +49,7 @@ Somente a aplicação do personal Ruaro, documentação e recursos técnicos lic
 [existente] src/assets/images/pages/home/gallery/movimento.webp
 [existente] src/assets/images/pages/home/ruaro/ruaro-portrait.png
 [existente] src/assets/images/pages/home/ruaro/ruaro-profile.png
-[existente] src/assets/images/shared/credits/clarideias-credit.png
+[existente] src/assets/images/shared/credits/clarideias-digitais-white.png
 [existente] src/assets/images/shared/ruaro/apple-touch-icon.png
 [existente] src/assets/images/shared/ruaro/favicon-32.png
 [existente] src/assets/images/shared/ruaro/favicon.svg

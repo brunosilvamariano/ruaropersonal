@@ -10,7 +10,7 @@ Cada seção possui componente e CSS em `src/sections/home`. Serviços e galeria
 
 As imagens ficam em `src/assets/images`: duas fotos pessoais, quatro cenas ilustrativas autorizadas e capa/ícones Ruaro. Todas são importadas como módulos. Somente Inter Display é carregada por next/font/local, com licença OFL junto. O aviso técnico dos ícones foi preservado. Nenhum recurso de runtime é carregado por CDN.
 
-O rodapé também importa a assinatura “Uma ideia da Clarideias Digitais” de src/assets/images/shared/credits/clarideias-credit.png. A arte foi fornecida e solicitada pelo usuário como crédito de criação, sem link externo inventado e sem integrar os dados profissionais ou metadados do personal. Não há mudança de arquitetura; somente esse recurso local foi acrescentado à árvore.
+O rodapé também importa a logo transparente de src/assets/images/shared/credits/clarideias-digitais-white.png. A versão branca original veio da pasta atualizada indicada pelo usuário, C:/user/bruno/dev/clientes/zenatocell. O crédito “Uma ideia da Clarideias Digitais” integra a linha de copyright e utilidades, com link https://www.clarideias.com.br/ confirmado no componente de origem. A imagem não integra os dados profissionais ou metadados do personal. A arquitetura foi preservada; a captura anterior foi substituída por esse recurso local, sem novas fontes ou dependências.
 
 AnchorNavigation usa a coordenada real das âncoras e não desconta a altura do header absoluto. Mede o contato para permitir seu alinhamento ao topo ajustando a altura mínima do rodapé apenas quando necessário. Listeners, ResizeObserver e requestAnimationFrame são limpos ao desmontar.
 

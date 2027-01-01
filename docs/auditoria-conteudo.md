@@ -15,7 +15,7 @@ Foram eliminados o domínio comercial do ambiente local, IDs e variáveis de med
 
 ## Acervo e informações não confirmadas
 
-Atualização autorizada pelo usuário: a assinatura “Uma ideia da Clarideias Digitais”, fornecida em PNG, foi reincluída exclusivamente como crédito de criação no rodapé. A auditoria permite essa marca somente no componente de rodapé e na documentação correspondente, conferindo por HTTP que ela não aparece no conteúdo profissional nem nos metadados. A lista atual de imagens permitidas passa a ter 11 arquivos; a imagem original foi copiada sem edição. Não foram restaurados contatos, conteúdo comercial ou histórico antigo de outro negócio.
+Atualização autorizada pelo usuário: a assinatura “Uma ideia da Clarideias Digitais” identifica exclusivamente a criação do site. A logo atual é o PNG transparente branco de 512×118 da pasta atualizada indicada, C:/user/bruno/dev/clientes/zenatocell, copiado sem edição e com hash SHA-256 idêntico à origem. A captura anterior com fundo branco foi retirada. A auditoria permite a marca somente no rodapé e na documentação correspondente, verificando imagem e link únicos para https://www.clarideias.com.br/. Ela não aparece no conteúdo profissional nem nos metadados. A lista atual de imagens permitidas tem 11 arquivos. Nenhum contato, conteúdo comercial ou histórico de outro cliente foi incorporado.
 
 Duas fotos pessoais, quatro cenas de academia ilustrativas já autorizadas e quatro recursos de identidade: capa social, favicon SVG, favicon PNG e ícone Apple. A galeria e os textos alternativos identificam as cenas como ilustrativas. Elas não documentam alunos, atendimentos, resultados ou instalações do Ruaro.
 

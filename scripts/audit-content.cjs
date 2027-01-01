@@ -62,7 +62,7 @@ const allowedImages = [
   'shared/ruaro/favicon.svg',
   'shared/ruaro/favicon-32.png',
   'shared/ruaro/apple-touch-icon.png',
-  'shared/credits/clarideias-credit.png',
+  'shared/credits/clarideias-digitais-white.png',
 ];
 const actualImages = walk(imageRoot).map((file) =>
   path.relative(imageRoot, file).split(path.sep).join('/'),
@@ -116,8 +116,16 @@ async function auditHttp(address) {
   );
   const creditImages = [...footer.matchAll(/<img\b[^>]*>/g)]
     .map((match) => attributes(match[0]))
-    .filter((img) => img.alt === 'Uma ideia da Clarideias Digitais');
+    .filter((img) => img.alt === 'Clarideias Digitais');
   assert.equal(creditImages.length, 1, 'Assinatura de criação única');
+  const agencyUrl = 'https://www.clarideias.com.br/';
+  const creditLinks = [...footer.matchAll(/<a\b[^>]*>/g)]
+    .map((match) => attributes(match[0]))
+    .filter((link) => link.class?.split(' ').includes('footer-credit'));
+  assert.equal(creditLinks.length, 1, 'Link de autoria único no rodapé');
+  assert.equal(creditLinks[0].href, agencyUrl, 'Destino real da agência');
+  assert.equal(creditLinks[0].target, '_blank');
+  assert.ok(creditLinks[0].rel.split(' ').includes('noopener'));
   const creditResponse = await fetch(new URL(creditImages[0].src, origin));
   assert.equal(creditResponse.status, 200, 'Logo da agência acessível');
   assert.match(creditResponse.headers.get('content-type') || '', /image\/png/);
@@ -216,7 +224,8 @@ async function auditHttp(address) {
     (match) => new URL(match[1].replaceAll('&amp;', '&'), origin),
   );
   let whatsapp = 0,
-    instagram = 0;
+    instagram = 0,
+    agency = 0;
   for (const url of links) {
     if (url.origin === origin) {
       if (url.hash)
@@ -228,6 +237,8 @@ async function auditHttp(address) {
       assert.equal(url.pathname, '/5547984482440');
       assert.match(url.searchParams.get('text') || '', /Ruaro/);
       whatsapp++;
+    } else if (url.href === agencyUrl) {
+      agency++;
     } else {
       assert.equal(
         url.href,
@@ -238,6 +249,7 @@ async function auditHttp(address) {
     }
   }
   assert.ok(whatsapp > 0 && instagram > 0, 'Canais de atendimento presentes');
+  assert.equal(agency, 1, 'Apenas um link de crédito da agência');
   for (const match of html.matchAll(/<script\b[^>]*\bsrc="([^"]+)"/g)) {
     const url = new URL(match[1].replaceAll('&amp;', '&'), origin);
     assert.equal(url.origin, origin, 'Script servido localmente');
